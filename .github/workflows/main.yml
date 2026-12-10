@@ -1,0 +1,28 @@
+name: Python unit tests
+
+on:
+  push:
+
+jobs:
+  unit-tests:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests
+        working-directory: ./RectangleProject
+        run: python -m unittest discover -s tests -v
